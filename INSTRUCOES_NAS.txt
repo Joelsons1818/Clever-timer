@@ -1,0 +1,27 @@
+=== INSTRUCOES DE INSTALACAO (VERSAO ESTAVEL - SEM SYNC) ===
+
+Esta versao roda com Nginx, igual ao V60 Timer.
+Ela salva as receitas no proprio navegador (nao sincroniza entre celular e PC), mas FUNCIONA sem erros.
+
+Passo 1: PREPARACAO
+-------------------
+Copie os seguintes arquivos para uma pasta "clever-timer" no NAS:
+1. A pasta "dist" inteira.
+2. O arquivo "docker-compose.yml".
+
+(Nao precisa do server.js nem da pasta data).
+
+Passo 2: INSTALACAO NO ZIMAOS
+-----------------------------
+Opcao A (Importar):
+1. Importe o arquivo "docker-compose.yml".
+
+Opcao B (Manual):
+1. Imagem: nginx:alpine
+2. Portas: 8085 (Host) -> 80 (Container) <-- ATENCAO: VOLTOU A SER 80 DENTRO DO CONTAINER
+3. Volumes:
+   - Host: Selecione a pasta "dist" -> Container: /usr/share/nginx/html
+
+Passo 3: ACESSAR
+----------------
+http://IP-DO-NAS:8085
