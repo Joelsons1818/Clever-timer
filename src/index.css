@@ -126,6 +126,71 @@ input:focus {
   box-shadow: 0 0 0 4px rgba(100, 108, 255, 0.2);
 }
 
+.ratio-slider {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 10px;
+  padding: 0;
+  background: linear-gradient(90deg, rgba(100, 108, 255, 0.35), rgba(83, 91, 242, 0.9));
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ratio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #535bf2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ratio-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  border: 3px solid #535bf2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ratio-scale {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 0.6rem;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.setup-card .input-group {
+  margin-bottom: 1rem;
+}
+
+.setup-card .row {
+  gap: 0.8rem;
+}
+
+.setup-card .ratio-scale {
+  margin-top: 0.4rem;
+}
+
+.setup-card .btn-primary {
+  margin-top: 0.4rem;
+}
+
+.setup-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.btn-reset-header {
+  font-size: 1.45rem;
+  color: #fff;
+}
+
 /* Buttons */
 .btn-primary {
   background: linear-gradient(45deg, #646cff, #535bf2);
@@ -258,16 +323,36 @@ input:focus {
 }
 
 .btn-icon {
-  background: none;
-  border: none;
-  font-size: 1.5rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 1.2rem;
   cursor: pointer;
-  padding: 0.5rem;
-  transition: transform 0.2s;
+  padding: 0.6rem;
+  border-radius: 50%;
+  /* Circle */
+  transition: all 0.3s ease;
+  color: #ccc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
 }
 
 .btn-icon:hover {
-  transform: scale(1.1);
+  background: rgba(139, 69, 19, 0.4);
+  /* SaddleBrown with transparency */
+  border-color: rgba(139, 69, 19, 0.6);
+  color: white;
+  transform: rotate(15deg);
+  /* Subtle twist */
+  box-shadow: 0 0 10px rgba(139, 69, 19, 0.3);
+}
+
+.btn-icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* Forms */
@@ -606,11 +691,273 @@ textarea {
 /* But to be safe, let's keep it simple. */
 /* Footer Style */
 .app-footer {
-  position: fixed;
-  bottom: 10px;
-  right: 20px;
-  font-size: 0.7rem;
-  color: rgba(255, 255, 255, 0.3);
-  pointer-events: none;
+  text-align: center;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
   font-weight: 300;
+}
+
+/* History actions and editing */
+.history-header-actions,
+.history-item-actions,
+.history-edit-actions {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.btn-close-history {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.btn-close-history:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #fff;
+  color: #fff;
+  transform: none;
+}
+
+.history-card .log-item {
+  padding: 1rem;
+}
+
+.history-item-actions,
+.history-edit-actions {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.btn-history-action {
+  flex: 1;
+  min-height: 38px;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #eee;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-history-action:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-history-action.primary {
+  background: rgba(83, 91, 242, 0.25);
+  border-color: rgba(100, 108, 255, 0.55);
+  color: #fff;
+}
+
+.btn-history-action.danger {
+  color: #ff8a84;
+  border-color: rgba(255, 59, 48, 0.3);
+}
+
+.btn-history-action:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.empty-note {
+  color: #777;
+  font-style: normal;
+}
+
+.history-edit-form {
+  width: 100%;
+}
+
+.history-edit-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: -0.25rem 0 1rem;
+  padding: 0.65rem;
+  border: 1px solid rgba(100, 108, 255, 0.3);
+  border-radius: 10px;
+  background: #252536;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+.history-edit-toolbar strong {
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.history-edit-toolbar .history-edit-actions {
+  width: auto;
+  margin-top: 0;
+}
+
+.history-edit-toolbar .btn-history-action {
+  min-width: 72px;
+}
+
+.review-form {
+  width: 100%;
+}
+
+.review-card .input-group {
+  margin-bottom: 0.9rem;
+}
+
+.review-card input {
+  padding: 0.75rem;
+  font-size: 1.15rem;
+}
+
+.review-card label {
+  font-size: 0.72rem;
+}
+
+.time-input-pair {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.time-input-pair input {
+  min-width: 0;
+  padding-left: 0.35rem;
+  padding-right: 0.35rem;
+  text-align: center;
+}
+
+.time-input-pair span {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.history-edit-form .input-group {
+  align-items: stretch;
+  margin-bottom: 0.8rem;
+}
+
+.history-edit-form label {
+  font-size: 0.7rem;
+  margin-bottom: 0.3rem;
+}
+
+.history-edit-form input,
+.history-edit-form textarea {
+  padding: 0.7rem;
+  border-radius: 9px;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.history-edit-form input[type="number"] {
+  text-align: center;
+}
+
+.history-notes-field {
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 430px) {
+  #root {
+    padding: 0.75rem;
+  }
+
+  .card {
+    padding: 1.4rem 1.1rem;
+    border-radius: 18px;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+    margin-bottom: 1rem;
+  }
+
+  .header-row {
+    margin-bottom: 1rem;
+  }
+
+  .setup-card .input-group {
+    margin-bottom: 0.85rem;
+  }
+
+  .setup-card label {
+    font-size: 0.78rem;
+    margin-bottom: 0.35rem;
+    letter-spacing: 0.8px;
+  }
+
+  .setup-card input {
+    padding: 0.8rem;
+    font-size: 1.55rem;
+  }
+
+  .setup-card .ratio-slider {
+    height: 8px;
+    padding: 0;
+  }
+
+  .setup-card .ratio-slider::-webkit-slider-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .setup-card .ratio-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+  }
+
+  .setup-card .ratio-scale {
+    font-size: 0.78rem;
+  }
+
+  .setup-card .btn-primary {
+    padding: 1rem 1.6rem;
+    font-size: 1.1rem;
+  }
+
+  .app-footer {
+    margin-top: 0.55rem;
+  }
+
+  .history-card {
+    padding: 1.1rem 0.8rem;
+  }
+
+  .history-card .header-row {
+    padding: 0 0.25rem;
+    box-sizing: border-box;
+  }
+
+  .history-card .header-row h2 {
+    font-size: 1.35rem;
+  }
+
+  .history-header-actions {
+    gap: 0.45rem;
+  }
+
+  .history-item-actions,
+  .history-edit-actions {
+    gap: 0.45rem;
+  }
+
+  .btn-history-action {
+    padding: 0.5rem 0.35rem;
+    font-size: 0.76rem;
+  }
 }
