@@ -386,8 +386,6 @@ textarea {
   gap: 1rem;
   width: 100%;
   margin-top: 1rem;
-  max-height: 70vh;
-  overflow-y: auto;
 }
 
 .log-item {
@@ -643,13 +641,16 @@ textarea {
   align-items: center;
 }
 
-/* History Scroll Fix */
-.log-list {
-  max-height: 400px;
-  overflow-y: auto;
-  width: 100%;
-  padding-right: 5px;
-  /* Space for scrollbar */
+/* Let the page scroll instead of trapping History inside a small box */
+.history-card {
+  align-items: stretch;
+  overflow: visible;
+}
+
+.history-card .log-list {
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
 }
 
 /* Delete Button Fix */
@@ -936,6 +937,8 @@ textarea {
 
   .history-card {
     padding: 1.1rem 0.8rem;
+    min-height: calc(100dvh - 1.5rem);
+    justify-content: flex-start;
   }
 
   .history-card .header-row {
